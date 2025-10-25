@@ -1,0 +1,13 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'documents/css/style.css' %}">
+
+
+{% extends "admin/base.html" %}
+
+{% block title %}Gestion des Documents{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">🚀 Gestion des Documents</a></h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

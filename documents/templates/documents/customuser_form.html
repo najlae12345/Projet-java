@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if form.instance.pk %}Modifier{% else %}Créer{% endif %} Utilisateur</title>
+    <link rel="stylesheet" href="{% static 'documents/css/style.css' %}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: rgba(0,0,0,0.1);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        main.container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        form label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        form input, form select {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            width: 100%;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        form input:focus, form select:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52,152,219,0.5);
+            outline: none;
+        }
+
+        form button {
+            width: 100%;
+            padding: 14px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #2980b9;
+        }
+
+        .text-red-500 {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: -8px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        {% if form.instance.pk %}Modifier{% else %}Créer{% endif %} Utilisateur
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <form method="POST" action="{% if form.instance.pk %}{% url 'customuser_edit' form.instance.pk %}{% else %}{% url 'customuser_add' %}{% endif %}">
+                {% csrf_token %}
+
+                <!-- Nom d'utilisateur -->
+                <label for="id_username">Nom d’utilisateur</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <p class="text-red-500">{{ form.username.errors.0 }}</p>
+                {% endif %}
+
+                <!-- Email -->
+                <label for="id_email">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <p class="text-red-500">{{ form.email.errors.0 }}</p>
+                {% endif %}
+
+                <!-- Rôle -->
+                <label for="id_role">Rôle</label>
+                {{ form.role }}
+                {% if form.role.errors %}
+                    <p class="text-red-500">{{ form.role.errors.0 }}</p>
+                {% endif %}
+
+                <!-- Actif -->
+                <label>
+                    {{ form.is_active }} Actif
+                </label>
+                {% if form.is_active.errors %}
+                    <p class="text-red-500">{{ form.is_active.errors.0 }}</p>
+                {% endif %}
+
+                <!-- Mot de passe uniquement lors de la création -->
+                {% if not form.instance.pk %}
+                    <label for="id_password1">Mot de passe</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}
+                        <p class="text-red-500">{{ form.password1.errors.0 }}</p>
+                    {% endif %}
+
+                    <label for="id_password2">Confirmer le mot de passe</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                        <p class="text-red-500">{{ form.password2.errors.0 }}</p>
+                    {% endif %}
+                {% endif %}
+
+                <button type="submit">{% if form.instance.pk %}Modifier{% else %}Créer{% endif %}</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
+
+
+

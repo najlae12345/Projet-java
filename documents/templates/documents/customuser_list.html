@@ -1,0 +1,267 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des utilisateurs</title>
+    <link rel="stylesheet" href="{% static 'documents/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fa;
+            display: flex;
+        }
+
+        /* --- Sidebar verticale --- */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: linear-gradient(180deg, #4facfe, #2b6cb0);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+        }
+
+        /* --- Main content --- */
+        main.container {
+            margin-left: 220px;
+            flex: 1;
+            padding: 30px;
+        }
+
+        header {
+            background: #2b6cb0;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table th, table td {
+            padding: 14px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Liens et boutons */
+        a, button {
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            padding: 8px 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        a:hover {
+            background-color: #27ae60;
+        }
+
+        button {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Formulaire */
+        form input, form select {
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        form button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        form button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Statut badge */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-active {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .badge-inactive {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            main.container { margin-left: 0; padding: 15px; }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 10px 0;
+            }
+            .sidebar a { margin: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar verticale -->
+    <div class="sidebar">
+        <h2><i class="fa-solid fa-users"></i> Utilisateurs</h2>
+        <a href="{% url 'dashboard' %}"><i class="fa-solid fa-chart-line"></i> Tableau de bord</a>
+        <a href="{% url 'customuser_list' %}"><i class="fa-solid fa-users"></i> Gestion des utilisateurs</a>
+        <a href="{% url 'document_list' %}"><i class="fa-solid fa-folder-open"></i> Documents</a>
+        <a href="{% url 'categorie_list' %}"><i class="fa-solid fa-tags"></i> Catégories</a>
+        <a href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+    </div>
+
+    <!-- Main content -->
+    <main class="container">
+        <header>
+            Gestion des utilisateurs
+        </header>
+
+        <!-- Formulaire pour créer un utilisateur -->
+        <div class="card">
+            <h2>Créer un compte utilisateur</h2>
+            <form method="POST" action="{% url 'customuser_add' %}">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">➕ Créer</button>
+            </form>
+        </div>
+
+        <!-- Liste des utilisateurs -->
+        <div class="card">
+            <h2>Utilisateurs existants</h2>
+            <table>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role }}</td>
+                    <td>
+                        {% if user.is_active %}
+                            <span class="badge badge-active">Actif</span>
+                        {% else %}
+                            <span class="badge badge-inactive">Désactivé</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'customuser_edit' user.id %}">Modifier</a>
+                        <form method="POST" action="{% url 'customuser_delete' user.id %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" onclick="return confirm('Supprimer cet utilisateur ?')">🗑 Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">Aucun utilisateur trouvé.</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </main>
+</body>
+</html>

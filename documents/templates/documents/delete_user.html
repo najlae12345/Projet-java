@@ -1,0 +1,12 @@
+{% extends "documents/dashboard.html" %}
+
+{% block content %}
+  <h2>Supprimer l’utilisateur : {{ user.username }}</h2>
+  <p>Êtes-vous sûr de vouloir supprimer cet utilisateur ?</p>
+
+  <form method="POST">
+    {% csrf_token %}
+    <button type="submit">✅ Oui, supprimer</button>
+    <a href="{% url 'user_management' %}">❌ Annuler</a>
+  </form>
+{% endblock %}

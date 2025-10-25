@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="{% static 'documents/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Notifications</h1>
+    </header>
+
+    <div class="container">
+        {% if notifications %}
+            <ul>
+                {% for notif in notifications %}
+                    <li>{{ notif.message }} - {{ notif.date|date:"d/m/Y H:i" }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Aucune notification</p>
+        {% endif %}
+    </div>
+
+    <a href="{% url 'dashboard' %}">⬅ Retour au tableau de bord</a>
+</body>
+</html>

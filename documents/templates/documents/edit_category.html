@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une catégorie</title>
+    <link rel="stylesheet" href="{% static 'documents/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f4f7fa;
+            display: flex;
+        }
+
+        /* --- Sidebar verticale --- */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: linear-gradient(180deg, #4facfe, #2b6cb0);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+        }
+
+        /* --- Main content --- */
+        .main {
+            margin-left: 220px;
+            flex: 1;
+            padding: 30px;
+        }
+
+        header {
+            background: #2b6cb0;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input[type="text"],
+        select {
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #2b6cb0;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1e4f8b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #00c9a7;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .main { margin-left: 0; padding: 15px; }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 10px 0;
+            }
+            .sidebar a { margin: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar verticale -->
+    <div class="sidebar">
+        <h2><i class="fa-solid fa-tags"></i> Catégories</h2>
+        <a href="{% url 'dashboard' %}"><i class="fa-solid fa-chart-line"></i> Tableau de bord</a>
+        <a href="{% url 'categorie_list' %}"><i class="fa-solid fa-list"></i> Gestion des catégories</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+        <header>
+            Modifier une catégorie
+        </header>
+
+        <div class="card">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Enregistrer</button>
+            </form>
+
+            <a class="back-link" href="{% url 'categorie_list' %}">⬅ Retour aux catégories</a>
+        </div>
+    </div>
+
+</body>
+</html>
